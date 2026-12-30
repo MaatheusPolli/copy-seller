@@ -1,6 +1,6 @@
-import { writeFileSync } from 'node:fs';
 import { compareVariants, renderAbReport } from '@copy-seller/core';
 import { llms, readDataset, root, selectProfiles, usd, type CommonOptions } from '../context.js';
+import { writeOutput } from '../output.js';
 
 interface CompararOptions extends CommonOptions {
   a: string;
@@ -18,7 +18,7 @@ export async function comparar(opts: CompararOptions): Promise<void> {
     onItem: (i) => console.log(`${i.sku} ${i.channel}: ${i.winner}${i.positionBias ? ' (viés de posição)' : ''}`),
   });
   const saida = opts.saida ?? `report/ab-${opts.a}-vs-${opts.b}.md`;
-  writeFileSync(root(saida), renderAbReport(summary, items));
+  writeOutput(root(saida), renderAbReport(summary, items));
   console.log(`\n${summary.winner === 'inconclusivo' ? 'Inconclusivo' : `Vencedor: ${summary.winner === 'A' ? opts.a : opts.b}`} · p=${summary.pValue.toFixed(4)} · d=${summary.cohenD.toFixed(2)} · ${usd(summary.costUsd)}`);
   console.log(`Relatório: ${saida}`);
 }

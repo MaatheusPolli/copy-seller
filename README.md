@@ -52,6 +52,13 @@ pnpm install
 export ANTHROPIC_API_KEY=...   # ou `ant auth login`
 ```
 
+Variáveis opcionais:
+
+| Variável | Efeito |
+|---|---|
+| `COPY_SELLER_BACKEND=cli` | A CLI usa o Claude Code CLI local em vez da API |
+| `COPY_SELLER_MODEL` | Modelo usado pela UI (na CLI, use `--modelo` e `--modelo-juiz`) |
+
 ```bash
 # 1 produto → 3 canais, com notas do juiz
 pnpm cli gerar --sku MOC-001 --canais mercadolivre,amazon,shopee
@@ -81,7 +88,7 @@ pnpm --filter @copy-seller/web demo   # LLM simulado, sem chave
 | `v2` | Regras do perfil explícitas + proibição de alegações fora dos dados |
 | `v3` | Ordem de atributos no título e foco em termos de busca |
 
-Arquivos em [`packages/core/src/generate/prompts/`](packages/core/src/generate/prompts). O relatório A/B fica em [`report/`](report).
+Arquivos em [`packages/core/src/generate/prompts/`](packages/core/src/generate/prompts). Os relatórios são gravados em `report/`, criada na primeira execução.
 
 ## Como o A/B decide
 
@@ -97,7 +104,7 @@ Arquivos em [`packages/core/src/generate/prompts/`](packages/core/src/generate/p
 pnpm test:cov
 ```
 
-86 testes, sem nenhuma chamada real (respostas gravadas em [`tests/fixtures/llm/`](tests/fixtures/llm)). Cobertura do core: 100% de linhas, 98% de branches; validação com 100%. Destaques:
+88 testes, sem nenhuma chamada real (respostas gravadas em [`tests/fixtures/llm/`](tests/fixtures/llm)). Cobertura do core: 100% de linhas, 98% de branches; validação com 100%. Destaques:
 
 - título 1 caractere acima do limite; termo proibido com variação de caixa e acento; truncamento que nunca corta palavra (varredura de todos os limites);
 - "impermeável" sem suporte nos dados é sinalizado, e sinônimo do perfil não gera falso positivo;
@@ -114,17 +121,12 @@ packages/core/       domínio, validação, geração, juiz, A/B, lote
 apps/cli/            gerar · lote · avaliar · comparar
 apps/web/            React + Vite + Tailwind
 tests/               unit + integração com LLM gravado
-report/              relatórios gerados (commitados como evidência)
+report/              relatórios gerados localmente
 ```
 
 ## Status
 
-Implementado e testado (8 arquivos de teste passando).
-
-Pendências conhecidas:
-
-- gerar e commitar `report/ab-v2-vs-v3.md` e `report/eval.md`
-- preencher os números do post em `docs/post-linkedin.md`
+Implementado e testado (9 arquivos de teste passando).
 
 ## Licença
 

@@ -1,6 +1,6 @@
-import { writeFileSync } from 'node:fs';
 import { RUBRIC, generate, mean, type GenerationResult } from '@copy-seller/core';
 import { llms, readDataset, root, selectProfiles, usd, type CommonOptions } from '../context.js';
+import { writeOutput } from '../output.js';
 
 interface AvaliarOptions extends CommonOptions {
   dataset: string;
@@ -44,6 +44,6 @@ ${Object.entries(
   .map(([code, n]) => `- ${code}: ${n}`)
   .join('\n') || '- nenhum'}
 `;
-  writeFileSync(root(opts.saida), md);
+  writeOutput(root(opts.saida), md);
   console.log(`\nRelatório: ${opts.saida}`);
 }
